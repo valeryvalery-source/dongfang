@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#06090e">
+<title>东方号 · 白洞彼岸 | DONGFANG</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="东方号三维实景"></canvas>
+<div id="shade"></div>
+<section id="home">
+<header>
+<div class="brand">
+<svg viewBox="0 0 76 56" fill="currentColor" aria-hidden="true"><path d="M20 34a19 19 0 0 1 31-19l-3 2a16 16 0 0 0-25 15zm6 8 4-1a16 16 0 0 0 25-15l3-2a19 19 0 0 1-32 18Z"/><path d="M3 47 71 8 42 37l-9-1 23-17-27 16z"/><path d="m53 3 1.5 5L60 9.5 54.5 11 53 16l-1.5-5L46 9.5 51.5 8Z"/></svg>
+<span>DONGFANG</span>
+</div>
+<nav>
+<button id="sound" aria-label="声音" title="声音"></button>
+<button data-open="settings" title="设置" aria-label="设置" data-icon="gear"></button>
+<button id="full" title="全屏" aria-label="全屏" data-icon="expand"></button>
+</nav>
+</header>
+<div id="hero">
+<div class="eyebrow"><i></i>DF-01&nbsp;&nbsp; / &nbsp;&nbsp;深空科学考察舰</div>
+<h1>东方号</h1>
+<div class="subtitle">白洞彼岸<span>BEYOND THE WHITE HOLE</span></div>
+<div class="actions">
+<button id="enter" class="primary">进入东方号 <svg viewBox="0 0 24 24"><path d="M3 12H20M14 5l7 7-7 7"/></svg></button>
+<button data-open="help" class="help" data-icon="keyboard">操作指南</button>
+</div>
+</div>
+<div id="shots"><span id="shotname">指挥舰桥</span><div class="bars"></div><button data-icon="left" aria-label="上一视角" id="prev"></button><button data-icon="right" aria-label="下一视角" id="next"></button></div>
+</section>
+<section id="hud" hidden>
+<header><div class="location"><small>DF–01 &nbsp; / &nbsp; DONGFANG</small><strong id="zone"></strong></div>
+<nav>
+<button data-open="map" title="舱室地图 M" data-icon="map"></button>
+<button data-open="mission" title="观测任务 Tab" data-icon="list"></button>
+<button id="photokey" title="摄影 P" data-icon="camera"></button>
+<button data-open="pause" data-icon="menu" title="暂停 Esc"></button>
+</nav></header>
+<div id="reticle"></div>
+<div id="helmet" hidden></div>
+<div id="stats"></div>
+<div id="task"></div>
+<div id="tip"></div>
+<div id="mobile">
+<div id="stick"><i></i></div><div id="touchKeys"></div>
+</div>
+</section>
+<div id="toast" hidden></div>
+<div id="photo" hidden></div>
+<div id="fade"></div>
+<div id="backdrop" hidden><aside role="dialog" aria-modal="true"><div class="caption"><span>DF–01 &nbsp; / &nbsp; DONGFANG</span><button id="close" data-icon="close" title="关闭"></button></div><h2></h2><main></main></aside></div>
+<div id="load"><div>东方号</div><progress max="100" value="10"></progress><span>正在建立深空观测系统</span></div>
+<script type="module" src="./src/main.js"></script>
+</body></html>

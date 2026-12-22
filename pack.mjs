@@ -1,0 +1,16 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+const read=path=>readFileSync(path,'utf8')
+let html=read('dist/index.html')
+const files=ext=>html.match(new RegExp('(?:href|src)="(\\./assets/[^"]+\\.'+ext+')"'))[1]
+const js=files('js'),css=files('css')
+let bundle=read('dist/'+js).replace(/new URL\("([^"]+\.webp)",import\.meta\.url\)\.href/g,(_,path)=>JSON.stringify('data:image/webp;base64,'+readFileSync('dist/assets/'+path).toString('base64')))
+if(!bundle.includes('data:image/webp'))throw Error('Missing bundled sky textures')
+const license=read('node_modules/three/LICENSE')
+html=html.replace(/<script type="module"[^>]*><\/script>/,()=>'<script type="module">\n'+bundle.replaceAll('</script','<\\/script')+'\n</script>')
+  .replace(/<link rel="stylesheet"[^>]*>/,()=>'<style>'+read('dist/'+css)+'</style>')
+  .replace('</html>','<!-- Three.js\n'+license+'-->\n</html>')
+writeFileSync('Dongfang.html',html)
+mkdirSync('docs',{recursive:true})
+writeFileSync('docs/index.html',html)
+writeFileSync('docs/.nojekyll','\n')
+console.log('Standalone HTML',Buffer.byteLength(html),'bytes')
